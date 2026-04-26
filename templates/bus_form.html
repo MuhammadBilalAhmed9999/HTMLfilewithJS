@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Bus{% endblock %}
+{% block content %}
+<h2>{{ action }} Bus</h2>
+
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="form-row">
+    <label>{{ form.BusNumber.label }}</label>
+    {{ form.BusNumber(size=32) }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.Model.label }}</label>
+    {{ form.Model(size=32) }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.Capacity.label }}</label>
+    {{ form.Capacity() }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.RouteID.label }}</label>
+    {{ form.RouteID() }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.CategoryID.label }}</label>
+    {{ form.CategoryID() }}
+  </div>
+  <div class="form-row">
+    {{ form.submit(class="btn") }}
+    <a class="btn alt" href="{{ url_for('buses_view') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

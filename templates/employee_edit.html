@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Employee</h2>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST" action="{{ url_for('employee_edit', employee_id=employee['EmployeeID']) }}">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="FullName" class="form-control"
+                           value="{{ employee['FullName'] }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="Phone" class="form-control"
+                           value="{{ employee['Phone'] }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">CNIC</label>
+                    <input type="text" name="CNIC" class="form-control"
+                           value="{{ employee['CNIC'] }}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="Address" class="form-control"
+                           value="{{ employee['Address'] }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Job ID</label>
+                    <input type="number" name="JobID" class="form-control"
+                           value="{{ employee['JobID'] }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Shift ID</label>
+                    <input type="number" name="ShiftID" class="form-control"
+                           value="{{ employee['ShiftID'] }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="Status" class="form-select">
+                        <option value="Active" {% if employee['Status'] == 'Active' %}selected{% endif %}>Active</option>
+                        <option value="Inactive" {% if employee['Status'] == 'Inactive' %}selected{% endif %}>Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary mt-3 px-4">Save Changes</button>
+            <a href="{{ url_for('employees_view') }}" class="btn btn-secondary mt-3">Cancel</a>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Routes{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Routes</h2>
+    <a href="{{ url_for('route_add') }}" class="btn btn-success">+ Add Route</a>
+  </div>
+
+  <div class="card shadow-sm p-3">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Route Name</th>
+          <th>Distance (km)</th>
+          <th>Est. Minutes</th>
+          <th>Active</th>
+          <th style="width:150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in routes %}
+        <tr>
+          <td>{{ r['RouteID'] }}</td>
+          <td>{{ r['RouteName'] }}</td>
+          <td>{{ r['DistanceKm'] or '' }}</td>
+          <td>{{ r['EstimatedMinutes'] or '' }}</td>
+          <td>
+            {% if r['Active'] == 1 or r['Active'] == '1' %}
+              <span class="badge bg-success">Yes</span>
+            {% else %}
+              <span class="badge bg-secondary">No</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('route_edit', id=r['RouteID']) }}" class="btn btn-sm btn-primary">Edit</a>
+
+            <form method="POST" action="{{ url_for('route_delete', id=r['RouteID']) }}" style="display:inline;">
+              <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this route?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">No routes found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to dashboard</a></p>
+</div>
+{% endblock %}

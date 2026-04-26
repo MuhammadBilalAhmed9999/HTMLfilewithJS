@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Trip{% endblock %}
+{% block content %}
+<h2>{{ action }} Trip</h2>
+
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="form-row"><label>{{ form.RouteID.label }}</label>{{ form.RouteID() }}</div>
+  <div class="form-row"><label>{{ form.BusID.label }}</label>{{ form.BusID() }}</div>
+  <div class="form-row"><label>{{ form.DriverID.label }}</label>{{ form.DriverID() }}</div>
+  <div class="form-row"><label>{{ form.DepartureDateTime.label }}</label>{{ form.DepartureDateTime(size=30) }}</div>
+  <div class="form-row"><label>{{ form.ArrivalDateTime.label }}</label>{{ form.ArrivalDateTime(size=30) }}</div>
+  <div class="form-row">{{ form.submit(class="btn") }} <a class="btn alt" href="{{ url_for('trips_view') }}">Cancel</a></div>
+</form>
+{% endblock %}

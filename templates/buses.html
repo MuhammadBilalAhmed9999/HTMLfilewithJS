@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Buses</h2>
+
+    <a href="{{ url_for('bus_add') }}" class="btn btn-success mb-3">+ Add New Bus</a>
+
+    <div class="card shadow-sm p-4">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Bus Number</th>
+                    <th>Model</th>
+                    <th>Capacity</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for bus in buses %}
+                <tr>
+                    <td>{{ bus['BusNumber'] }}</td>
+                    <td>{{ bus['Model'] }}</td>
+                    <td>{{ bus['Capacity'] }}</td>
+                    <td>{{ bus['Category'] }}</td>
+                    <td>{{ bus['Status'] }}</td>
+                    <td>
+                        <a href="{{ url_for('bus_edit', id=bus['BusID']) }}" class="btn btn-sm btn-primary">Edit</a>
+
+                        <form action="{{ url_for('bus_delete', id=bus['BusID']) }}"
+                              method="POST" style="display:inline;">
+                            <button class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Delete this bus?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

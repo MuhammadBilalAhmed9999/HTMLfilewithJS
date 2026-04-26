@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <h2 class="mb-4">Analytics Dashboard</h2>
+
+  <!-- ===== KPI CARDS ===== -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6 class="text-muted">Active Buses</h6>
+        <h2>{{ stats.active_buses }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6 class="text-muted">Total Employees</h6>
+        <h2>{{ stats.total_employees }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6 class="text-muted">Today’s Trips</h6>
+        <h2>{{ stats.today_trips }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6 class="text-muted">Completed Trips</h6>
+        <h2>{{ stats.completed_trips }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== CHARTS ===== -->
+  <div class="row g-4">
+
+    <!-- Trips per Route -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h6 class="mb-3">Trips Per Route</h6>
+        <canvas id="routeTripsChart" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Active Buses Chart -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h6 class="mb-3">Active vs Inactive Buses</h6>
+        <canvas id="busStatusChart" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Driver Workload -->
+    <div class="col-md-12">
+      <div class="card shadow-sm p-3">
+        <h6 class="mb-3">Driver Workload (Trips Assigned)</h6>
+        <canvas id="driverWorkloadChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK LINKS ===== -->
+  <div class="mt-4">
+    <h5>Quick Access</h5>
+    <a href="{{ url_for('buses_view') }}" class="btn btn-outline-primary btn-sm me-2">Manage Buses</a>
+    <a href="{{ url_for('routes_view') }}" class="btn btn-outline-primary btn-sm me-2">Manage Routes</a>
+    <a href="{{ url_for('employees_view') }}" class="btn btn-outline-primary btn-sm me-2">Manage Employees</a>
+    <a href="{{ url_for('trips_view') }}" class="btn btn-outline-primary btn-sm me-2">Manage Trips</a>
+  </div>
+</div>
+
+<!-- ========== CHART JS CDN ========== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // === Trips Per Route ===
+  const routeTripsChart = document.getElementById('routeTripsChart');
+  new Chart(routeTripsChart, {
+    type: 'bar',
+    data: {
+      labels: {{ charts.route_names | safe }},
+      datasets: [{
+        label: 'Trips',
+        data: {{ charts.route_trip_counts | safe }},
+      }]
+    }
+  });
+
+  // === Bus Active vs Inactive ===
+  const busStatusChart = document.getElementById('busStatusChart');
+  new Chart(busStatusChart, {
+    type: 'pie',
+    data: {
+      labels: ['Active', 'Inactive'],
+      datasets: [{
+        data: {{ charts.bus_status_data | safe }},
+      }]
+    }
+  });
+
+  // === Driver Workload Chart ===
+  const driverWorkloadChart = document.getElementById('driverWorkloadChart');
+  new Chart(driverWorkloadChart, {
+    type: 'bar',
+    data: {
+      labels: {{ charts.driver_names | safe }},
+      datasets: [{
+        label: 'Trips Assigned',
+        data: {{ charts.driver_trips | safe }},
+      }]
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Bus</h2>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Bus Number</label>
+                <input type="text" name="BusNumber" class="form-control"
+                       value="{{ bus['BusNumber'] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Model</label>
+                <input type="text" name="Model" class="form-control"
+                       value="{{ bus['Model'] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Capacity</label>
+                <input type="number" name="Capacity" class="form-control"
+                       value="{{ bus['Capacity'] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select name="CategoryID" class="form-select">
+                    <option value="">Select Category</option>
+                    {% for c in categories %}
+                    <option value="{{ c['CategoryID'] }}"
+                            {% if c['CategoryID'] == bus['CategoryID'] %}selected{% endif %}>
+                        {{ c['CategoryName'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="Status" class="form-select">
+                    <option value="Active" {% if bus['Status'] == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if bus['Status'] == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+            <a href="{{ url_for('buses_view') }}" class="btn btn-secondary ms-2">Cancel</a>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

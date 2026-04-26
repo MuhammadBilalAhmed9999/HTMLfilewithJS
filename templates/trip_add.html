@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Add Trip{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Add Trip</h2>
+
+  <div class="card shadow-sm p-4">
+    <form method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Bus</label>
+        <select name="BusID" class="form-select" required>
+          <option value="" disabled selected>Select bus</option>
+          {% for b in buses %}
+            <option value="{{ b['BusID'] }}">{{ b['BusNumber'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Route</label>
+        <select name="RouteID" class="form-select" required>
+          <option value="" disabled selected>Select route</option>
+          {% for r in routes %}
+            <option value="{{ r['RouteID'] }}">{{ r['RouteName'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Driver</label>
+        <select name="DriverID" class="form-select" required>
+          <option value="" disabled selected>Select driver</option>
+          {% for e in employees %}
+            <option value="{{ e['EmployeeID'] }}">{{ e['Name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Departure Time</label>
+          <input type="datetime-local" name="DepartureTime" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Arrival Time</label>
+          <input type="datetime-local" name="ArrivalTime" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="Status" class="form-select">
+          <option value="Scheduled" selected>Scheduled</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <button class="btn btn-success" type="submit">Create Trip</button>
+      <a href="{{ url_for('trips_view') }}" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

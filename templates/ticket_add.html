@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Book Ticket{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+
+        <h4 class="mb-4">🎟️ Book Ticket</h4>
+
+        <form method="POST">
+
+            <!-- Trip Selection -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Trip</label>
+                <select id="tripSelect" name="TripID" class="form-select" required>
+                    <option value="">-- Select Trip --</option>
+                    {% for tr in trips %}
+                        <option value="{{ tr.TripID }}">
+                            {{ tr.RouteName }} | {{ tr.TripDate }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Hidden Seat Input -->
+            <input type="hidden" id="seatInput" name="SeatNumber" required>
+
+            <!-- Seat Layout -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Seat</label>
+
+                <div id="seatLayout"
+                     class="border rounded p-3 bg-light"
+                     style="max-width: 360px;">
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mb-3">
+                <span class="badge bg-success">Selected</span>
+                <span class="badge bg-outline-success border text-success ms-2">Available</span>
+                <span class="badge bg-danger ms-2">Occupied</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-2 mt-4">
+                <button class="btn btn-success px-4">
+                    Confirm Booking
+                </button>
+                <a href="{{ url_for('tickets_view') }}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Seat Layout Script -->
+<script src="{{ url_for('static', filename='js/seat_layout.js') }}"></script>
+
+{% endblock %}

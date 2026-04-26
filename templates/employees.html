@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Employees</h2>
+
+    <a href="{{ url_for('employee_add') }}" class="btn btn-success mb-3">+ Add Employee</a>
+
+    <div class="card shadow-sm p-4">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>CNIC</th>
+                    <th>Phone</th>
+                    <th>Job ID</th>
+                    <th>Shift</th>
+                    <th>Hire Date</th>
+                    <th>Status</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.EmployeeID }}</td>
+                    <td>{{ emp.FullName }}</td>
+                    <td>{{ emp.CNIC }}</td>
+                    <td>{{ emp.Phone }}</td>
+                    <td>{{ emp.JobID }}</td>
+                    <td>{{ emp.ShiftID }}</td>
+                    <td>{{ emp.HireDate }}</td>
+                    <td>{{ emp.Status }}</td>
+                    <td>
+                        <a href="{{ url_for('employee_edit', employee_id=emp.EmployeeID) }}" class="btn btn-sm btn-primary">Edit</a>
+
+                        <form method="POST" action="{{ url_for('employee_delete', employee_id=emp.EmployeeID) }}" style="display:inline;">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this employee?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        {% if employees|length == 0 %}
+            <p class="text-center text-muted">No employees found.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Tickets</h4>
+        <a href="{{ url_for('ticket_add') }}" class="btn btn-success">
+            + Add Ticket
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Route</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Fare</th>
+                <th>Issued At</th>
+                <th>Payment</th>
+                <th width="120">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for t in tickets %}
+            <tr>
+                <td>{{ t.TicketID }}</td>
+                <td>{{ t.RouteName }}</td>
+                <td>{{ t.FromStation }}</td>
+                <td>{{ t.ToStation }}</td>
+                <td>{{ t.Fare }}</td>
+                <td>{{ t.IssuedAt }}</td>
+                <td>{{ t.PaymentMethod }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('ticket_delete', ticket_id=t.TicketID) }}"
+                          onsubmit="return confirm('Delete this ticket?');">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

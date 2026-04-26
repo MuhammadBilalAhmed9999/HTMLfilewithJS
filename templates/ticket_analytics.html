@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid">
+
+    <h4 class="mb-4">Ticket Analytics</h4>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>Total Tickets</h6>
+                    <h2>{{ total_tickets }}</h2>
+                </div>
+            </div>
+        </div>
+
+        {% for s in status_counts %}
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>{{ s.Status }}</h6>
+                    <h2>{{ s.total }}</h2>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6 class="mb-3">Tickets by Status</h6>
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6 class="mb-3">Tickets per Route</h6>
+            <canvas id="routeChart"></canvas>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Tickets Per Route -->
+    <div class="card mb-4">
+        <div class="card-header">Tickets per Route</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Total Tickets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for r in route_stats %}
+                    <tr>
+                        <td>{{ r.RouteName }}</td>
+                        <td>{{ r.total }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tickets Per Trip -->
+    <div class="card">
+        <div class="card-header">Recent Trips</div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Trip ID</th>
+                        <th>Date</th>
+                        <th>Tickets Sold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for t in trip_stats %}
+                    <tr>
+                        <td>{{ t.TripID }}</td>
+                        <td>{{ t.TripDate }}</td>
+                        <td>{{ t.total }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    /* -------------------------
+       STATUS CHART
+    ------------------------- */
+    const statusLabels = {{ status_counts | map(attribute='Status') | list | tojson }};
+    const statusData = {{ status_counts | map(attribute='total') | list | tojson }};
+
+    new Chart(document.getElementById("statusChart"), {
+        type: "doughnut",
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusData
+            }]
+        }
+    });
+
+    /* -------------------------
+       ROUTE CHART
+    ------------------------- */
+    const routeLabels = {{ route_stats | map(attribute='RouteName') | list | tojson }};
+    const routeData = {{ route_stats | map(attribute='total') | list | tojson }};
+
+    new Chart(document.getElementById("routeChart"), {
+        type: "bar",
+        data: {
+            labels: routeLabels,
+            datasets: [{
+                label: "Tickets",
+                data: routeData
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

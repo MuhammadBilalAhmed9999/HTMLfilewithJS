@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Seat Layout{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">
+    Seat Layout – {{ trip.RouteName }}
+</h3>
+
+<div class="text-muted mb-2">
+    Bus Category: <strong>{{ trip.CategoryName }}</strong>
+</div>
+
+<div id="seat-layout"
+     class="d-grid gap-2"
+     style="grid-template-columns: repeat({{ layout.cols }}, 1fr); max-width: 420px;">
+
+    {% for seat in seats %}
+        <button
+            class="seat btn
+                {% if seat.status == 'booked' %}
+                    btn-danger
+                {% elif seat.status == 'locked' %}
+                    btn-warning
+                {% else %}
+                    btn-outline-success
+                {% endif %}"
+            data-seat="{{ seat.number }}"
+            {% if seat.status != 'available' %}disabled{% endif %}
+        >
+            {{ seat.number }}
+        </button>
+    {% endfor %}
+</div>
+
+<div class="mt-4">
+    <span class="badge bg-success me-2">Available</span>
+    <span class="badge bg-danger me-2">Booked</span>
+    <span class="badge bg-warning text-dark">Locked</span>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/seat_layout.js') }}"></script>
+{% endblock %}

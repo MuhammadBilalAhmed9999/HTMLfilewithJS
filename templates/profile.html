@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="card p-4">
+    <h2><i class="bi bi-person me-2"></i> Your Profile</h2>
+    <p class="text-muted">Review and manage your administrator account details.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h5 class="mb-3">Account Details</h5>
+            <table class="table table-sm table-borderless">
+                <tr>
+                    <td class="fw-bold" style="width: 150px;">Username:</td>
+                    <td>{{ current_user.username }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">User ID:</td>
+                    <td>{{ current_user.id }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Role:</td>
+                    <td>{{ current_user.role or 'Admin' }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Status:</td>
+                    <td>Active</td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h5 class="mb-3">Actions</h5>
+            <button class="btn btn-outline-secondary me-2"><i class="bi bi-lock"></i> Change Password</button>
+            <button class="btn btn-outline-danger"><i class="bi bi-x-octagon"></i> Deactivate Account</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
